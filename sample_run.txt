@@ -1,0 +1,248 @@
+-----------------------------------------------------------
+                    ESTHERMARIA TOMY
+-----------------------------------------------------------
+# SAMPLE RUN
+## IMDb Movie Review Sentiment Analysis
+
+=================================================================
+IMDB MOVIE REVIEW SENTIMENT ANALYSIS
+=================================================================
+
+PART 1 - LOAD & EXPLORE
+-----------------------------------------------------------------
+Dataset loaded successfully!
+Number of rows: 50000
+Number of columns: 2
+
+Dataset columns:
+['review', 'sentiment']
+
+First five reviews:
+                                              review sentiment
+0  One of the other reviewers has mentioned that ...  positive
+1  A wonderful little production. <br /><br />The...  positive
+2  I thought this was a wonderful way to spend ti...  positive
+3  Basically there's a family where a little boy ...  negative
+4  Petter Mattei's "Love in the Time of Money" is...  positive
+
+TASK 1 - SENTIMENT DISTRIBUTION
+-----------------------------------------------------------------
+
+Sentiment counts:
+sentiment
+positive    25000
+negative    25000
+Name: count, dtype: int64
+
+Sentiment percentages:
+sentiment
+positive    50.0
+negative    50.0
+Name: proportion, dtype: float64
+
+Majority Class Baseline:
+0.5000 (50.00%)
+
+TASK 2 - REVIEW WORD COUNT STATISTICS
+-----------------------------------------------------------------
+Mean word count: 231.16
+Median word count: 173.00
+Mode band: [100, 150)
+Variance: 29358.77
+Standard deviation: 171.34
+
+TASK 3 - MEAN VS MEDIAN
+-----------------------------------------------------------------
+Distribution: Positively skewed (right-skewed)
+
+Interpretation:
+The mean is higher than the median, suggesting that some long reviews increase the average. The median is a more representative measure of typical review length.
+
+TASK 4 - WORD COUNT BY SENTIMENT
+-----------------------------------------------------------------
+
+Average word count by sentiment:
+sentiment
+negative    229.46
+positive    232.85
+Name: word_count, dtype: float64
+
+Interpretation:
+Positive and negative reviews have similar average word counts, indicating that review length alone does not strongly distinguish sentiment.
+
+TASK 5 - DUPLICATE ANALYSIS
+-----------------------------------------------------------------
+Duplicate rows: 418
+
+PART 2 - CLEAN (NLP)
+-----------------------------------------------------------------
+NLP tools initialized successfully!
+Lemmatizer and stopwords loaded.
+
+TASK 9 - CLEANING PERFORMANCE
+-----------------------------------------------------------------
+Reviews cleaned: 1000
+Cleaning time: 6.32 seconds
+Processing speed: 158.22 reviews/sec
+
+TASK 10 - TEXT CLEANING DEMONSTRATION
+-----------------------------------------------------------------
+
+Original review:
+This movie was NOT good! The actors were playing terrible roles. <br /> I never enjoyed it.
+
+HTML removed:
+This movie was NOT good! The actors were playing terrible roles.  I never enjoyed it.
+
+Lowercase:
+this movie was not good! the actors were playing terrible roles.  i never enjoyed it.
+
+Tokenized:
+['this', 'movie', 'was', 'not', 'good', '!', 'the', 'actors', 'were', 'playing', 'terrible', 'roles', '.', 'i', 'never', 'enjoyed', 'it', '.']
+
+Cleaned review:
+movie not good actor playing terrible role never enjoyed
+
+Stemming vs Lemmatization:
+---------------------------------------------
+studies      | Stem: studi      | Lemma: study
+playing      | Stem: play       | Lemma: playing
+actors       | Stem: actor      | Lemma: actor
+enjoyed      | Stem: enjoy      | Lemma: enjoyed
+
+Explanation:
+Stemming removes word endings using simple rules and may produce words that are not grammatically meaningful.
+Lemmatization converts words into meaningful base forms using linguistic knowledge.
+
+Cleaning the full dataset...
+This may take several minutes.
+
+Full Dataset Cleaning Results:
+Total reviews cleaned: 50000
+Cleaning time: 160.15 seconds
+Empty cleaned reviews: 0
+
+PART 3 - CLASSIFY (MACHINE LEARNING)
+-----------------------------------------------------------------
+
+TASK 11 - TRAIN/TEST SPLIT
+-----------------------------------------------------------------
+
+Sample size: 20000
+
+Sample sentiment distribution:
+sentiment
+positive    10011
+negative     9989
+Name: count, dtype: int64
+
+Training samples: 16000
+Testing samples: 4000
+
+Training sentiment distribution:
+sentiment
+positive    8009
+negative    7991
+Name: count, dtype: int64
+
+Testing sentiment distribution:
+sentiment
+positive    2002
+negative    1998
+Name: count, dtype: int64
+
+TASK 12 - TF-IDF AND MODEL TRAINING
+-----------------------------------------------------------------
+TF-IDF transformation completed!
+Training matrix shape: (16000, 50000)
+Testing matrix shape: (4000, 50000)
+Number of features: 50000
+
+Naive Bayes model trained successfully!
+
+TASK 13 - MODEL EVALUATION
+-----------------------------------------------------------------
+
+Model Accuracy: 0.8818
+Model Accuracy Percentage: 88.17%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+    negative       0.89      0.87      0.88      1998
+    positive       0.87      0.90      0.88      2002
+
+    accuracy                           0.88      4000
+   macro avg       0.88      0.88      0.88      4000
+weighted avg       0.88      0.88      0.88      4000
+
+Confusion Matrix:
+[[1730  268]
+ [ 205 1797]]
+
+Correct Predictions: 3527 / 4000
+Baseline Accuracy: 0.5000
+Model Accuracy: 0.8818
+
+TASK 14 - SENTIMENT FEATURE ANALYSIS
+-----------------------------------------------------------------
+
+TOP 20 POSITIVE WORDS / PHRASES
+----------------------------------------
+highly recommend
+matthau
+diesel
+thoroughly enjoyed
+highly recommended
+cast excellent
+acting superb
+perfection
+superb
+movie amazing
+wonderful film
+perfectly cast
+enchanting
+understated
+also great
+well worth
+one best
+wonderfully
+flawless
+eisenstein
+
+TOP 20 NEGATIVE WORDS / PHRASES
+----------------------------------------
+worst movie
+worst film
+waste time
+one worst
+waste
+stinker
+movie awful
+worst
+acting horrible
+avoid cost
+bad acting
+acting awful
+movie bad
+movie horrible
+time money
+horrible acting
+acting terrible
+waste money
+movie terrible
+awful movie
+
+=================================================================
+PROJECT SUMMARY
+=================================================================
+Dataset size: 50000
+Training size: 16000
+Testing size: 4000
+TF-IDF features: 50000
+Baseline accuracy: 50.00%
+Model accuracy: 88.17%
+Improvement over baseline: 38.18 percentage points
+
+Sentiment classification completed successfully!
+=================================================================

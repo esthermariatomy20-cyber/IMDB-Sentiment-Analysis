@@ -1,0 +1,84 @@
+-----------------------------------------------------------
+                    ESTHERMARIA TOMY
+-----------------------------------------------------------
+# IMDB Sentiment Analysis — Insights & Findings
+
+## 1. Dataset Overview
+
+The IMDB dataset contains 50,000 movie reviews equally distributed between positive and negative sentiments. Each class contains 25,000 reviews, representing 50% of the dataset. Therefore, the majority-class baseline accuracy is 50%.
+
+The balanced distribution provides a suitable dataset for binary sentiment classification without class imbalance affecting the baseline.
+
+## 2. Review Length Analysis
+
+The average review length is 231.16 words, while the median is 173 words. Since the mean is considerably higher than the median, the distribution appears positively skewed (right-skewed), suggesting that some unusually long reviews influence the average.
+
+Therefore, the median is a more representative measure of typical review length.
+
+The most common review-length band is 101–150 words. The standard deviation is 171.34 words, indicating considerable variation in review length.
+
+## 3. Sentiment-Based Review Length Comparison
+
+The average word count of positive reviews is 232.85, while negative reviews have an average word count of 229.46.
+
+The difference is very small, indicating that both sentiment groups have similar review lengths. Review length alone does not appear to strongly distinguish positive reviews from negative reviews.
+
+## 4. Duplicate Review Analysis
+
+The dataset contains 418 duplicate rows. These duplicates were identified during analysis but were not removed from the dataset.
+
+Duplicates may influence model evaluation if identical or highly similar reviews are present in both training and testing sets, potentially making performance appear better than it would on completely unseen reviews.
+
+## 5. Text Preprocessing Insights
+
+The preprocessing pipeline successfully removed HTML tags, converted text to lowercase, tokenized reviews, removed stopwords, preserved important negation words, and applied lemmatization.
+
+Preserving words such as "not", "no", and "never" is important because they can change the meaning and sentiment of a sentence.
+
+Lemmatization helps normalize words, although the basic noun-based lemmatization used in this project does not convert every verb into its root form.
+
+All 50,000 reviews were cleaned successfully, and no empty cleaned reviews were found.
+
+## 6. TF-IDF Feature Extraction
+
+TF-IDF was used to convert text reviews into numerical representations suitable for machine learning.
+
+Unigrams and bigrams were used to capture both individual words and two-word expressions. This allows the model to learn useful sentiment patterns such as "highly recommend", "wonderful film", "worst movie", and "waste time".
+
+Sublinear term frequency scaling was also applied to reduce the influence of repeated terms.
+
+## 7. Model Performance
+
+The Multinomial Naive Bayes sentiment classifier achieved an accuracy of 88.12% on the test dataset of 4,000 reviews, significantly outperforming the 50% majority-class baseline.
+
+The model achieved an F1-score of 0.88 for both positive and negative sentiments. It correctly classified 1,728 negative reviews and 1,797 positive reviews.
+
+These results demonstrate that TF-IDF features with unigram and bigram representations are effective for sentiment classification.
+
+## 8. Sentiment Feature Analysis
+
+The model identified positive expressions such as "highly recommend", "thoroughly enjoyed", "wonderful film", and "acting superb".
+
+Negative expressions included "worst movie", "waste time", "bad acting", and "awful movie".
+
+These features show that sentiment classification can benefit from phrases that express opinions, recommendations, disappointment, and satisfaction.
+
+Some names and movie-related words also appeared among the top features because they were statistically associated with a sentiment class. This demonstrates that a model may learn dataset-specific patterns that are not necessarily sentiment words.
+
+## 9. Model Limitations
+
+- The classifier was trained on a sample of 20,000 reviews rather than the full dataset.
+- Duplicate reviews were identified but not removed.
+- Basic lemmatization may not normalize all words correctly.
+- TF-IDF does not fully understand sentence context, sarcasm, irony, or complex language.
+- Some names and topic-specific words may influence predictions because of their statistical association with a sentiment class.
+- The classifier supports only positive and negative sentiment categories.
+- Its performance may vary when applied to reviews from different sources or domains.
+
+## 10. Conclusion
+
+This project demonstrates a complete basic Natural Language Processing and Machine Learning workflow for movie-review sentiment analysis, including dataset exploration, text preprocessing, TF-IDF feature extraction, model training, and evaluation.
+
+The model achieved 88.12% accuracy on the test dataset, showing that Multinomial Naive Bayes combined with TF-IDF can effectively identify sentiment patterns in movie reviews.
+
+Further improvements could include removing duplicate reviews, using advanced lemmatization, training on the complete dataset, and experimenting with more advanced machine-learning or contextual language models.
